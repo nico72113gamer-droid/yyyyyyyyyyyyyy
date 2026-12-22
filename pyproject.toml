@@ -1,0 +1,9 @@
+[project]
+name = "spaghetti-rec-2023"
+version = "0.1.0"
+description = "Spaghetti Rec 2023 revival API on Cloudflare Python Workers"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = ["workers-py"]
