@@ -125,7 +125,8 @@ async function handle(request, env) {
     const token = bearer(request); if (token) await removeStore(env, "session:" + token);
     return json({ success: true });
   }
-  if (path.startsWith("/api/") && !["/api/auth/register", "/api/auth/login"].includes(path) && !user && !["GET"].includes(method))
+  const publicGet = method === "GET" && (/^\\/api\\/(users|players)\\/[^/]+$/.test(path) || path === "/api/rooms");
+  if (path.startsWith("/api/") && !["/api/auth/register", "/api/auth/login", "/api/auth/logout"].includes(path) && !user && !publicGet)
     return json({ error: "Authentication required.", code: "AUTH_REQUIRED" }, 401);
 
   let match;
